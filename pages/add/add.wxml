@@ -1,0 +1,104 @@
+<!-- Cosmo 2FA - 手动添加账号页面 (Apple Liquid Glass) -->
+<view class="container {{theme === 'light' ? 'theme-light' : ''}}">
+  <!-- 环境氛围光晕 -->
+  <view class="ambient-bg">
+    <view class="glow-orb-1"></view>
+    <view class="glow-orb-2"></view>
+  </view>
+
+  <view class="form-container">
+    <view class="page-title-box">
+      <text class="title">录入双因子密钥</text>
+      <text class="subtitle">支持 Base32 密钥或 otpauth:// 标准格式</text>
+    </view>
+
+    <!-- 主表单卡片 -->
+    <view class="form-card glass-card">
+      <!-- 密钥 Secret 输入 -->
+      <view class="form-item">
+        <view class="item-label-row">
+          <text class="label">2FA 密钥 (Secret) *</text>
+          <view class="quick-helpers">
+            <text class="helper-btn" bindtap="onPasteSecret">粘贴剪贴板</text>
+            <text class="helper-divider">|</text>
+            <text class="helper-btn" bindtap="onScanInAdd">相机扫码</text>
+          </view>
+        </view>
+        <textarea 
+          class="textarea-input font-mono" 
+          placeholder="例如: JBSWY3DPEHPK3PXP 或 otpauth://totp/..." 
+          placeholder-class="input-placeholder"
+          value="{{secretInput}}"
+          bindinput="onSecretInput"
+          auto-height
+          maxlength="500"
+        />
+      </view>
+
+      <!-- 账号名称 -->
+      <view class="form-item">
+        <text class="label">账号备注 / 邮箱</text>
+        <input 
+          class="text-input" 
+          placeholder="例如: darkver8@gmail.com" 
+          placeholder-class="input-placeholder"
+          value="{{name}}"
+          bindinput="onNameInput"
+        />
+      </view>
+
+      <!-- 服务提供商 (Issuer) -->
+      <view class="form-item">
+        <text class="label">服务机构 (Issuer)</text>
+        <input 
+          class="text-input" 
+          placeholder="例如: GitHub / Google / AWS" 
+          placeholder-class="input-placeholder"
+          value="{{issuer}}"
+          bindinput="onIssuerInput"
+        />
+      </view>
+
+      <!-- 高级参数设置折叠栏 -->
+      <view class="advanced-toggle" bindtap="toggleAdvanced">
+        <text class="advanced-label">高级参数配置 (位数与刷新周期)</text>
+        <text class="toggle-arrow">{{showAdvanced ? '▲' : '▼'}}</text>
+      </view>
+
+      <view class="advanced-box" wx:if="{{showAdvanced}}">
+        <view class="option-row">
+          <text class="option-label">动态验证码位数</text>
+          <view class="segmented-control">
+            <view class="seg-item {{digits === 6 ? 'active' : ''}}" bindtap="setDigits" data-val="6">6 位</view>
+            <view class="seg-item {{digits === 8 ? 'active' : ''}}" bindtap="setDigits" data-val="8">8 位</view>
+          </view>
+        </view>
+
+        <view class="option-row">
+          <text class="option-label">刷新间隔周期</text>
+          <view class="segmented-control">
+            <view class="seg-item {{period === 30 ? 'active' : ''}}" bindtap="setPeriod" data-val="30">30 秒</view>
+            <view class="seg-item {{period === 60 ? 'active' : ''}}" bindtap="setPeriod" data-val="60">60 秒</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 实时预览预览卡片 (实时校验密钥是否正确) -->
+    <view class="preview-card glass-card" wx:if="{{previewCode}}">
+      <view class="preview-header">
+        <text class="preview-badge">实时运算预览</text>
+        <text class="preview-status font-mono text-muted">剩余 {{previewRemaining}}s</text>
+      </view>
+      <view class="preview-code-display">
+        <text class="code font-mono">{{previewCode}}</text>
+      </view>
+      <text class="preview-hint">算法校验通过，保存后将自动同步并纳入列表</text>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <button class="btn-primary submit-btn" bindtap="onSubmit">保存并启用</button>
+    </view>
+  </view>
+</view>

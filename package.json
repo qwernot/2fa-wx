@@ -1,0 +1,24 @@
+{
+  "name": "cosmo-2fa-wx",
+  "version": "1.0.8",
+  "description": "Cosmo 2FA - 苹果液态毛玻璃视觉风格的微信小程序双因子验证客户端",
+  "main": "app.js",
+  "scripts": {
+    "upload": "node scripts/mp-ci.js upload",
+    "preview": "node scripts/mp-ci.js preview"
+  },
+  "keywords": [
+    "2fa",
+    "totp",
+    "authenticator",
+    "wechat",
+    "miniprogram",
+    "apple-liquid-glass",
+    "visionos"
+  ],
+  "author": "qwernot",
+  "license": "MIT",
+  "devDependencies": {
+    "miniprogram-ci": "^2.0.28"
+  }
+}

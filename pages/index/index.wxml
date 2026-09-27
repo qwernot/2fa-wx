@@ -1,0 +1,151 @@
+<!-- Cosmo 2FA 主页面 (Apple Liquid Glass 风格) -->
+<view class="container {{theme === 'light' ? 'theme-light' : ''}}">
+  <!-- 环境光晕背景 -->
+  <view class="ambient-bg">
+    <view class="glow-orb-1"></view>
+    <view class="glow-orb-2"></view>
+    <view class="glow-orb-3"></view>
+  </view>
+
+  <!-- 顶部状态栏与用户同步态 -->
+  <view class="header-section">
+    <view class="brand-bar">
+      <view class="brand-info">
+        <text class="brand-title">Cosmo 2FA</text>
+        <text class="brand-subtitle">极简动态验证码与多端云同步</text>
+      </view>
+      <view class="header-right">
+        <!-- 白天/夜间主题切换胶囊 -->
+        <view class="theme-toggle-btn" bindtap="onToggleTheme" hover-class="theme-btn-hover">
+          <text class="theme-icon">{{theme === 'light' ? '☀️' : '🌙'}}</text>
+          <text class="theme-label">{{theme === 'light' ? '白天' : '夜间'}}</text>
+        </view>
+        <!-- 用户登录态胶囊 -->
+        <view class="user-chip" bindtap="onTapUserChip">
+          <block wx:if="{{user}}">
+            <view class="status-dot dot-online"></view>
+            <text class="user-name">{{user.username}}</text>
+          </block>
+          <block wx:else>
+            <view class="status-dot dot-offline"></view>
+            <text class="user-name">离线</text>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷操作区：扫码与手动录入 -->
+    <view class="actions-bar">
+      <button class="btn-primary scan-btn" bindtap="onScanCode">
+        <text class="btn-icon">📷</text>
+        <text>相机扫码添加</text>
+      </button>
+      <button class="btn-glass manual-btn" bindtap="onNavigateAdd">
+        <text class="btn-icon">✏️</text>
+        <text>手动录入</text>
+      </button>
+    </view>
+
+    <!-- 搜索筛选栏 (账号较多时展示) -->
+    <view class="search-box glass-card" wx:if="{{accounts.length > 2 || searchQuery}}">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input" 
+        placeholder="搜索服务名称或账号..." 
+        placeholder-class="search-placeholder"
+        value="{{searchQuery}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+      <text class="clear-btn" wx:if="{{searchQuery}}" bindtap="onClearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 账号列表区域 -->
+  <view class="content-section">
+    <block wx:if="{{filteredAccounts.length > 0}}">
+      <view class="accounts-grid">
+        <view 
+          class="account-card glass-card" 
+          wx:for="{{filteredAccounts}}" 
+          wx:key="id"
+          bindtap="onCopyCode"
+          data-code="{{item.displayCode}}"
+          data-name="{{item.name}}"
+        >
+          <!-- 卡片头部信息 -->
+          <view class="card-header">
+            <view class="issuer-badge">
+              <text class="issuer-initial">{{item.initial}}</text>
+            </view>
+            <view class="issuer-details">
+              <view class="issuer-name-row">
+                <text class="issuer-text">{{item.issuer || item.name || '2FA 服务'}}</text>
+                <view class="algorithm-tag" wx:if="{{item.digits !== 6 || item.period !== 30}}">
+                  {{item.digits}}位/{{item.period}}s
+                </view>
+              </view>
+              <text class="account-name-text">{{item.name || '默认账号'}}</text>
+            </view>
+            <!-- 更多操作按钮 -->
+            <view class="more-btn" catchtap="onOpenActionSheet" data-index="{{index}}" data-id="{{item.id}}" data-name="{{item.name}}" data-secret="{{item.secret}}">
+              <text>•••</text>
+            </view>
+          </view>
+
+          <!-- 验证码主体展示 -->
+          <view class="code-container">
+            <view class="code-wrapper">
+              <text class="code-text font-mono">{{item.formattedCode}}</text>
+            </view>
+            <view class="copy-hint-pill">
+              <text class="copy-icon">📋</text>
+              <text class="copy-text">轻触复制</text>
+            </view>
+          </view>
+
+          <!-- 倒计时进度条与下轮预览 -->
+          <view class="card-footer">
+            <view class="progress-bar-wrapper">
+              <view 
+                class="progress-bar-fill {{item.remaining <= 5 ? 'fill-urgent' : (item.remaining <= 10 ? 'fill-warning' : 'fill-normal')}}" 
+                style="width: {{item.percentage}}%;"
+              ></view>
+            </view>
+            <view class="footer-meta">
+              <view class="timer-countdown font-mono {{item.remaining <= 5 ? 'text-urgent' : ''}}">
+                <text class="timer-dot"></text>
+                <text>{{item.remaining}} 秒</text>
+              </view>
+              <view class="next-code-preview" wx:if="{{item.formattedNextCode}}">
+                <text class="next-label">下一轮:</text>
+                <text class="next-code font-mono">{{item.formattedNextCode}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态展示 (暂无账号) -->
+    <block wx:else>
+      <view class="empty-state glass-card">
+        <view class="empty-glow-icon">🔐</view>
+        <text class="empty-title">安全二步验证，触手可及</text>
+        <text class="empty-desc">支持扫描任意平台的 2FA 二维码（GitHub、Google、微软、GitLab、币安等），离线即时计算，数据完全自主掌控。</text>
+        <view class="empty-actions">
+          <button class="btn-primary" bindtap="onScanCode">立即扫码绑定</button>
+          <button class="btn-glass" bindtap="onNavigateAdd">手动输入 Secret</button>
+        </view>
+        <view class="cloud-sync-tip" wx:if="{{!user}}" bindtap="onTapUserChip">
+          <text>已有 Web 端账号？点此登录开启双向云同步 →</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 底部服务状态信息 -->
+  <view class="footer-info">
+    <text class="sync-status font-mono">本地已缓存 {{accounts.length}} 个账号 · 端侧离线运算</text>
+  </view>
+</view>

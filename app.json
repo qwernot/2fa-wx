@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/add/add",
+    "pages/login/login"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#08090d",
+    "navigationBarTitleText": "Cosmo 2FA",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#08090d"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

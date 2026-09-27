@@ -1,0 +1,175 @@
+<!-- Cosmo 2FA - 用户登录与多端云同步设置 (Apple Liquid Glass) -->
+<view class="container {{theme === 'light' ? 'theme-light' : ''}}">
+  <view class="ambient-bg">
+    <view class="glow-orb-1"></view>
+    <view class="glow-orb-2"></view>
+  </view>
+
+  <view class="settings-content">
+    <!-- 1. 已登录态视图 -->
+    <block wx:if="{{user}}">
+      <view class="user-card glass-card">
+        <view class="user-header">
+          <view class="user-avatar">
+            <text class="avatar-letter">{{userInitial}}</text>
+          </view>
+          <view class="user-meta">
+            <text class="user-title">{{user.username}}</text>
+            <view class="user-status-badge">
+              <view class="status-dot dot-online"></view>
+              <text>云端已连接 · 2fa.9999919.xyz</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="sync-actions-group">
+          <button class="btn-primary sync-btn" bindtap="onSyncCloudAccounts">
+            <text class="btn-icon">🔄</text>
+            <text>立即双向云同步</text>
+          </button>
+          <button class="btn-glass logout-btn" bindtap="onLogout">
+            <text>退出登录</text>
+          </button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 2. 未登录态：登录 / 注册表单 -->
+    <block wx:else>
+      <view class="auth-card glass-card">
+        <!-- 微信一键快捷免密登录专区 -->
+        <view class="wechat-login-section">
+          <button class="btn-wechat" bindtap="onWechatQuickLogin" hover-class="btn-wechat-hover">
+            <image class="wechat-icon-img" src="/images/wechat.png" mode="aspectFit"></image>
+            <text class="wechat-btn-text">微信一键快捷免密登录</text>
+          </button>
+          <text class="wechat-tip">免输入密码 · 自动绑定微信并实时双向同步</text>
+        </view>
+
+        <!-- 优雅分割线 -->
+        <view class="auth-divider">
+          <view class="divider-line"></view>
+          <text class="divider-text">或使用账号密码</text>
+          <view class="divider-line"></view>
+        </view>
+
+        <!-- 标签切换胶囊 -->
+        <view class="auth-tabs">
+          <view class="auth-tab {{activeTab === 'login' ? 'active' : ''}}" bindtap="switchTab" data-tab="login">
+            登录云端
+          </view>
+          <view class="auth-tab {{activeTab === 'register' ? 'active' : ''}}" bindtap="switchTab" data-tab="register">
+            注册账号
+          </view>
+        </view>
+
+        <!-- 表单输入项 -->
+        <view class="auth-form">
+          <!-- 用户名 -->
+          <view class="form-item">
+            <view class="label-row">
+              <text class="label">用户名 / 账号</text>
+              <text class="label-tip">至少 3 位字符</text>
+            </view>
+            <view class="input-wrap {{isFocusedUser ? 'input-focused' : ''}}">
+              <view class="input-prefix-icon">
+                <text>👤</text>
+              </view>
+              <input 
+                class="input-field" 
+                type="text"
+                placeholder="请输入用户名" 
+                placeholder-style="color: #64748b; font-size: 28rpx;"
+                value="{{username}}"
+                bindinput="onUsernameInput"
+                bindfocus="onFocusUser"
+                bindblur="onBlurUser"
+                confirm-type="next"
+                cursor-spacing="30"
+                maxlength="32"
+              />
+              <view class="input-action-btn" wx:if="{{username}}" catchtap="onClearUsername">
+                <text>✕</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 密码 -->
+          <view class="form-item">
+            <view class="label-row">
+              <text class="label">登录密码</text>
+              <text class="label-tip">至少 4 位字符</text>
+            </view>
+            <view class="input-wrap {{isFocusedPass ? 'input-focused' : ''}}">
+              <view class="input-prefix-icon">
+                <text>🔒</text>
+              </view>
+              <input 
+                class="input-field" 
+                type="text"
+                password="{{!showPassword}}"
+                placeholder="请输入密码" 
+                placeholder-style="color: #64748b; font-size: 28rpx;"
+                value="{{password}}"
+                bindinput="onPasswordInput"
+                bindfocus="onFocusPass"
+                bindblur="onBlurPass"
+                confirm-type="done"
+                cursor-spacing="30"
+                maxlength="32"
+              />
+              <view class="input-action-btn eye-btn" catchtap="togglePasswordVisibility">
+                <text>{{showPassword ? '👁️' : '🙈'}}</text>
+              </view>
+              <view class="input-action-btn" wx:if="{{password}}" catchtap="onClearPassword">
+                <text>✕</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 提交按钮 -->
+          <button class="btn-primary auth-submit-btn" bindtap="onAuthSubmit">
+            {{activeTab === 'login' ? '立即登录并同步' : '立即注册新账号'}}
+          </button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 3. 界面主题外观切换 (深色 / 浅色模式) -->
+    <view class="theme-setting-card glass-card">
+      <view class="section-header">
+        <text class="section-title">界面外观风格</text>
+        <text class="section-desc">支持白天浅色与夜间暗黑模式自由切换</text>
+      </view>
+      <view class="theme-options-grid">
+        <view class="theme-option-item {{theme !== 'light' ? 'active' : ''}}" bindtap="onSelectTheme" data-theme="dark">
+          <view class="theme-option-icon">🌙</view>
+          <text class="theme-option-name">夜间暗黑模式</text>
+          <text class="theme-option-tag" wx:if="{{theme !== 'light'}}">当前生效</text>
+        </view>
+        <view class="theme-option-item {{theme === 'light' ? 'active' : ''}}" bindtap="onSelectTheme" data-theme="light">
+          <view class="theme-option-icon">☀️</view>
+          <text class="theme-option-name">白天浅色模式</text>
+          <text class="theme-option-tag" wx:if="{{theme === 'light'}}">当前生效</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 4. 本地数据与离线备份 -->
+    <view class="data-manage-card glass-card">
+      <view class="section-header">
+        <text class="section-title">本地数据管理</text>
+        <text class="section-desc">当前本地缓存 {{localAccountsCount}} 个 2FA 账号</text>
+      </view>
+
+      <view class="data-actions">
+        <button class="btn-glass data-btn" bindtap="onExportJsonBackup">
+          <text>📋 导出本地为 JSON 备份</text>
+        </button>
+        <button class="btn-glass data-btn-danger" bindtap="onClearLocalData">
+          <text>🗑️ 清空本地缓存</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

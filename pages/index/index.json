@@ -1,0 +1,8 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "Cosmo 2FA",
+  "navigationBarBackgroundColor": "#08090d",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#08090d",
+  "enablePullDownRefresh": true
+}

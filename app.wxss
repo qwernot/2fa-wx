@@ -1,0 +1,254 @@
+/**
+ * Cosmo 2FA - 全局苹果液态毛玻璃 (Apple Liquid Glass) 样式规范
+ */
+
+page {
+  /* 默认：深色夜间模式 (Dark Mode) */
+  --bg-color: #08090d;
+  --text-main: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-border-subtle: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 16rpx 40rpx 0 rgba(0, 0, 0, 0.38);
+  --card-highlight: rgba(255, 255, 255, 0.22);
+  --input-bg: rgba(0, 0, 0, 0.35);
+  --input-border: rgba(255, 255, 255, 0.12);
+  --input-text: #ffffff;
+  --input-placeholder: #64748b;
+  --btn-glass-bg: rgba(255, 255, 255, 0.07);
+  --btn-glass-border: rgba(255, 255, 255, 0.12);
+  --btn-glass-color: #e2e8f0;
+  --code-color: #ffffff;
+  --chip-bg: rgba(255, 255, 255, 0.06);
+  --chip-border: rgba(255, 255, 255, 0.12);
+  --chip-color: #cbd5e1;
+  --orb-1: rgba(59, 130, 246, 0.16);
+  --orb-2: rgba(147, 51, 234, 0.13);
+  --orb-3: rgba(16, 185, 129, 0.09);
+
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* 浅色 / 白天模式 (Light Mode) */
+.theme-light {
+  --bg-color: #f1f5f9;
+  --text-main: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --glass-border-subtle: rgba(226, 232, 240, 0.9);
+  --glass-shadow: 0 14rpx 36rpx -6rpx rgba(100, 116, 139, 0.16), 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  --card-highlight: rgba(255, 255, 255, 0.95);
+  --input-bg: rgba(255, 255, 255, 0.92);
+  --input-border: rgba(203, 213, 225, 0.9);
+  --input-text: #0f172a;
+  --input-placeholder: #94a3b8;
+  --btn-glass-bg: rgba(255, 255, 255, 0.78);
+  --btn-glass-border: rgba(203, 213, 225, 0.85);
+  --btn-glass-color: #0f172a;
+  --code-color: #0f172a;
+  --chip-bg: rgba(255, 255, 255, 0.82);
+  --chip-border: rgba(203, 213, 225, 0.85);
+  --chip-color: #1e293b;
+  --orb-1: rgba(59, 130, 246, 0.12);
+  --orb-2: rgba(147, 51, 234, 0.08);
+  --orb-3: rgba(16, 185, 129, 0.1);
+
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+view, text, input, button, scroll-view {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  line-height: normal;
+}
+
+button::after {
+  display: none !important;
+  border: none !important;
+}
+
+input {
+  height: 96rpx;
+  min-height: 96rpx;
+  line-height: 96rpx;
+  box-sizing: border-box;
+}
+
+/* 页面背景氛围光晕 (Ambient Glow Orbs) */
+.ambient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.glow-orb-1 {
+  position: absolute;
+  top: -15%;
+  left: -10%;
+  width: 600rpx;
+  height: 600rpx;
+  background: radial-gradient(circle, var(--orb-1, rgba(59, 130, 246, 0.16)) 0%, rgba(59, 130, 246, 0) 70%);
+  border-radius: 50%;
+  filter: blur(80rpx);
+}
+
+.glow-orb-2 {
+  position: absolute;
+  top: 35%;
+  right: -15%;
+  width: 550rpx;
+  height: 550rpx;
+  background: radial-gradient(circle, var(--orb-2, rgba(147, 51, 234, 0.13)) 0%, rgba(147, 51, 234, 0) 70%);
+  border-radius: 50%;
+  filter: blur(90rpx);
+}
+
+.glow-orb-3 {
+  position: absolute;
+  bottom: 0%;
+  left: 10%;
+  width: 500rpx;
+  height: 500rpx;
+  background: radial-gradient(circle, var(--orb-3, rgba(16, 185, 129, 0.09)) 0%, rgba(16, 185, 129, 0) 70%);
+  border-radius: 50%;
+  filter: blur(85rpx);
+}
+
+/* 液态毛玻璃卡片 (Apple Liquid Glass Card) */
+.glass-card {
+  background: var(--glass-bg, rgba(255, 255, 255, 0.045));
+  backdrop-filter: blur(28rpx);
+  -webkit-backdrop-filter: blur(28rpx);
+  border: 1rpx solid var(--glass-border, rgba(255, 255, 255, 0.09));
+  border-radius: 28rpx;
+  box-shadow: var(--glass-shadow, 0 16rpx 40rpx 0 rgba(0, 0, 0, 0.38)), inset 0 1rpx 1rpx 0 var(--card-highlight, rgba(255, 255, 255, 0.12));
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1rpx;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, var(--card-highlight, rgba(255, 255, 255, 0.22)) 50%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* 按钮规范 */
+.btn-primary {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.9) 0%, rgba(99, 102, 241, 0.9) 100%);
+  color: #ffffff;
+  border-radius: 22rpx;
+  padding: 22rpx 36rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+  border: 1rpx solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8rpx 28rpx rgba(59, 130, 246, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+  opacity: 0.88;
+}
+
+.btn-glass {
+  background: var(--btn-glass-bg, rgba(255, 255, 255, 0.07));
+  backdrop-filter: blur(16rpx);
+  -webkit-backdrop-filter: blur(16rpx);
+  color: var(--btn-glass-color, #e2e8f0);
+  border-radius: 20rpx;
+  padding: 20rpx 32rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  border: 1rpx solid var(--btn-glass-border, rgba(255, 255, 255, 0.12));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-glass:active {
+  transform: scale(0.97);
+  opacity: 0.88;
+}
+
+/* 徽章 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 18rpx;
+  border-radius: 9999rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  background: var(--chip-bg, rgba(255, 255, 255, 0.08));
+  border: 1rpx solid var(--chip-border, rgba(255, 255, 255, 0.12));
+  color: var(--chip-color, #94a3b8);
+}
+
+.badge-success {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #34d399;
+}
+
+.badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: #fbbf24;
+}
+
+/* 常用文字色阶 */
+.text-muted {
+  color: var(--text-muted, #64748b);
+}
+
+.text-secondary {
+  color: var(--text-secondary, #94a3b8);
+}
+
+.text-title {
+  color: var(--text-main, #f8fafc);
+  font-weight: 700;
+}
+
+/* 数字字体 */
+.font-mono {
+  font-family: "SF Pro Rounded", "SF Mono", "Menlo", "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
