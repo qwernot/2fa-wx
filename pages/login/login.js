@@ -22,6 +22,26 @@ Page({
     localAccountsCount: 0
   },
 
+  onLoad() {
+    wx.showShareMenu({
+      withShareTicket: true,
+      menus: ['shareAppMessage', 'shareTimeline']
+    });
+  },
+
+  onShareAppMessage() {
+    return {
+      title: 'Cosmo 2FA - 极简安全动态验证码令牌',
+      path: '/pages/index/index'
+    };
+  },
+
+  onShareTimeline() {
+    return {
+      title: 'Cosmo 2FA - 极简安全动态验证码令牌'
+    };
+  },
+
   onShow() {
     this.refreshState();
   },

@@ -246,3 +246,87 @@
   padding: 26rpx 0;
   border-radius: 22rpx;
 }
+
+/* ==========================================
+   浅色 / 白天模式定制优化 (Light Mode)
+   ========================================== */
+
+.theme-light .title {
+  color: #0f172a !important;
+}
+
+.theme-light .subtitle {
+  color: #64748b !important;
+}
+
+.theme-light .label {
+  color: #1e293b !important;
+}
+
+.theme-light .text-input {
+  background: #ffffff !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+  color: #0f172a !important;
+  box-shadow: inset 0 2rpx 4rpx rgba(0, 0, 0, 0.04) !important;
+}
+
+.theme-light .text-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 20rpx rgba(59, 130, 246, 0.25) !important;
+}
+
+.theme-light .textarea-input {
+  background: #ffffff !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+  color: #0f172a !important;
+  box-shadow: inset 0 2rpx 4rpx rgba(0, 0, 0, 0.04) !important;
+}
+
+.theme-light .textarea-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 20rpx rgba(59, 130, 246, 0.25) !important;
+}
+
+.theme-light .input-placeholder {
+  color: #94a3b8 !important;
+}
+
+.theme-light .advanced-toggle {
+  border-top-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+.theme-light .advanced-label {
+  color: #475569 !important;
+}
+
+.theme-light .option-label {
+  color: #334155 !important;
+}
+
+.theme-light .segmented-control {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-color: rgba(203, 213, 225, 0.8) !important;
+}
+
+.theme-light .seg-item {
+  color: #64748b !important;
+}
+
+.theme-light .seg-item.active {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 2rpx 8rpx rgba(100, 116, 139, 0.16) !important;
+}
+
+.theme-light .preview-card {
+  background: rgba(16, 185, 129, 0.08) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+.theme-light .preview-code-display .code {
+  color: #0f172a !important;
+}
+
+.theme-light .preview-hint {
+  color: #64748b !important;
+}

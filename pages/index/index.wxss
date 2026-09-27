@@ -457,3 +457,71 @@
   font-size: 20rpx;
   color: #475569;
 }
+
+.user-name {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--chip-color, #cbd5e1);
+  max-width: 140rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   浅色 / 白天模式定制优化 (Light Mode)
+   ========================================== */
+
+.theme-light .user-chip {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+  color: #0f172a !important;
+}
+
+.theme-light .user-name {
+  color: #0f172a !important;
+}
+
+.theme-light .theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+  color: #0f172a !important;
+}
+
+.theme-light .theme-label {
+  color: #0f172a !important;
+}
+
+.theme-light .search-box {
+  background: #ffffff !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+}
+
+.theme-light .search-input {
+  color: #0f172a !important;
+}
+
+.theme-light .search-placeholder {
+  color: #94a3b8 !important;
+}
+
+.theme-light .next-label {
+  color: #64748b !important;
+}
+
+.theme-light .next-code {
+  color: #1e293b !important;
+  font-weight: 600;
+}
+
+.theme-light .progress-bar-wrapper {
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+
+.theme-light .sync-status {
+  color: #64748b !important;
+}
+
+.theme-light .cloud-sync-tip {
+  color: #2563eb !important;
+}

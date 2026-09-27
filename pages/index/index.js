@@ -19,7 +19,25 @@ Page({
   },
 
   onLoad() {
+    // 开启微信分享到好友与朋友圈
+    wx.showShareMenu({
+      withShareTicket: true,
+      menus: ['shareAppMessage', 'shareTimeline']
+    });
     this.loadCachedAccounts();
+  },
+
+  onShareAppMessage() {
+    return {
+      title: 'Cosmo 2FA - 极简安全动态验证码令牌',
+      path: '/pages/index/index'
+    };
+  },
+
+  onShareTimeline() {
+    return {
+      title: 'Cosmo 2FA - 极简安全动态验证码令牌'
+    };
   },
 
   onShow() {
