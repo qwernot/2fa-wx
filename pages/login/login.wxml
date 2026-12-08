@@ -1,6 +1,7 @@
 <!-- Cosmo 2FA - 用户登录与多端云同步设置 (Apple Liquid Glass) -->
 <view class="container {{theme === 'light' ? 'theme-light' : ''}}">
   <view class="ambient-bg">
+    <view class="glass-mesh-grid"></view>
     <view class="glow-orb-1"></view>
     <view class="glow-orb-2"></view>
   </view>
@@ -53,8 +54,9 @@
           <view class="divider-line"></view>
         </view>
 
-        <!-- 标签切换胶囊 -->
+        <!-- 标签切换胶囊 (GlassTabs 物理透镜滑动) -->
         <view class="auth-tabs">
+          <view class="auth-tabs-lens {{activeTab === 'register' ? 'is-right' : ''}}"></view>
           <view class="auth-tab {{activeTab === 'login' ? 'active' : ''}}" bindtap="switchTab" data-tab="login">
             登录云端
           </view>
@@ -79,7 +81,7 @@
                 class="input-field" 
                 type="text"
                 placeholder="请输入用户名" 
-                placeholder-style="color: #64748b; font-size: 28rpx;"
+                placeholder-class="input-placeholder"
                 value="{{username}}"
                 bindinput="onUsernameInput"
                 bindfocus="onFocusUser"
@@ -109,7 +111,7 @@
                 type="text"
                 password="{{!showPassword}}"
                 placeholder="请输入密码" 
-                placeholder-style="color: #64748b; font-size: 28rpx;"
+                placeholder-class="input-placeholder"
                 value="{{password}}"
                 bindinput="onPasswordInput"
                 bindfocus="onFocusPass"

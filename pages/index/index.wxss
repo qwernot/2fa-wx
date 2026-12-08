@@ -121,14 +121,14 @@
   flex: 1.2;
   font-size: 28rpx;
   padding: 22rpx 0;
-  border-radius: 20rpx;
+  border-radius: 9999rpx;
 }
 
 .manual-btn {
   flex: 0.8;
   font-size: 28rpx;
   padding: 22rpx 0;
-  border-radius: 20rpx;
+  border-radius: 9999rpx;
 }
 
 .btn-icon {
@@ -142,10 +142,10 @@
   align-items: center;
   height: 88rpx;
   min-height: 88rpx;
-  padding: 0 24rpx;
-  border-radius: 20rpx;
+  padding: 0 28rpx;
+  border-radius: 9999rpx;
   background: var(--input-bg, rgba(255, 255, 255, 0.05));
-  border: 1.5rpx solid var(--input-border, rgba(255, 255, 255, 0.1));
+  border: 1.5rpx solid var(--glass-border, rgba(255, 255, 255, 0.14));
   box-sizing: border-box;
 }
 
@@ -189,18 +189,18 @@
 }
 
 .account-card {
-  padding: 28rpx 28rpx 24rpx;
-  background: var(--glass-bg, rgba(255, 255, 255, 0.04));
-  border: 1rpx solid var(--glass-border, rgba(255, 255, 255, 0.08));
-  border-radius: 28rpx;
+  padding: 30rpx 30rpx 26rpx;
+  background: var(--glass-bg, rgba(255, 255, 255, 0.055));
+  border: 1.5rpx solid var(--glass-border, rgba(255, 255, 255, 0.16));
+  border-radius: 36rpx;
   position: relative;
-  box-shadow: var(--glass-shadow);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--glass-shadow), inset 0 2rpx 1rpx var(--card-highlight, rgba(255, 255, 255, 0.34));
+  transition: transform 0.28s cubic-bezier(0.32, 1.24, 0.42, 1), opacity 0.2s ease;
 }
 
 .account-card:active {
-  transform: scale(0.985);
-  opacity: 0.92;
+  transform: scale(0.975);
+  opacity: 0.94;
 }
 
 /* 卡片头部 */
@@ -473,8 +473,9 @@
    ========================================== */
 
 .theme-light .user-chip {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border-color: rgba(203, 213, 225, 0.9) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 6rpx 18rpx -4rpx rgba(15, 23, 42, 0.1), inset 0 2rpx 1rpx #ffffff !important;
   color: #0f172a !important;
 }
 
@@ -483,8 +484,9 @@
 }
 
 .theme-light .theme-toggle-btn {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border-color: rgba(203, 213, 225, 0.9) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 6rpx 18rpx -4rpx rgba(15, 23, 42, 0.1), inset 0 2rpx 1rpx #ffffff !important;
   color: #0f172a !important;
 }
 
@@ -493,8 +495,14 @@
 }
 
 .theme-light .search-box {
-  background: #ffffff !important;
-  border-color: rgba(203, 213, 225, 0.9) !important;
+  background: rgba(255, 255, 255, 0.74) !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.theme-light .copy-hint-pill {
+  background: rgba(0, 113, 227, 0.1) !important;
+  border-color: rgba(0, 113, 227, 0.22) !important;
+  color: #0071e3 !important;
 }
 
 .theme-light .search-input {

@@ -1,7 +1,8 @@
 <!-- Cosmo 2FA 主页面 (Apple Liquid Glass 风格) -->
 <view class="container {{theme === 'light' ? 'theme-light' : ''}}">
-  <!-- 环境光晕背景 -->
+  <!-- 环境光学网格与光晕背景 -->
   <view class="ambient-bg">
+    <view class="glass-mesh-grid"></view>
     <view class="glow-orb-1"></view>
     <view class="glow-orb-2"></view>
     <view class="glow-orb-3"></view>
@@ -123,6 +124,18 @@
               </view>
             </view>
           </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 搜索无匹配空状态 -->
+    <block wx:elif="{{searchQuery}}">
+      <view class="empty-state glass-card">
+        <view class="empty-glow-icon">🔎</view>
+        <text class="empty-title">未找到匹配的账号</text>
+        <text class="empty-desc">没有找到包含 “{{searchQuery}}” 的 2FA 令牌，请尝试其他关键词。</text>
+        <view class="empty-actions">
+          <button class="btn-glass" bindtap="onClearSearch">清空搜索条件</button>
         </view>
       </view>
     </block>

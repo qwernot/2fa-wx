@@ -88,8 +88,6 @@
   min-height: 96rpx;
   line-height: 96rpx;
   background: var(--input-bg, rgba(255, 255, 255, 0.05));
-  backdrop-filter: blur(20rpx);
-  -webkit-backdrop-filter: blur(20rpx);
   border: 1.5rpx solid var(--input-border, rgba(255, 255, 255, 0.12));
   border-radius: 20rpx;
   padding: 0 28rpx;
@@ -100,18 +98,16 @@
   transition: all 0.2s ease;
 }
 
-.text-input:focus {
-  border-color: #3b82f6;
-  background: var(--input-bg, rgba(255, 255, 255, 0.08));
-  box-shadow: 0 0 20rpx rgba(59, 130, 246, 0.35);
+.text-input.field-focused,
+.textarea-input.field-focused {
+  border-color: #2997ff !important;
+  box-shadow: 0 0 24rpx rgba(41, 151, 255, 0.34), inset 0 2rpx 4rpx rgba(0, 0, 0, 0.12) !important;
 }
 
 .textarea-input {
   width: 100%;
   min-height: 160rpx;
   background: var(--input-bg, rgba(255, 255, 255, 0.05));
-  backdrop-filter: blur(20rpx);
-  -webkit-backdrop-filter: blur(20rpx);
   border: 1.5rpx solid var(--input-border, rgba(255, 255, 255, 0.12));
   border-radius: 20rpx;
   padding: 24rpx 28rpx;
@@ -174,25 +170,49 @@
 }
 
 .segmented-control {
+  position: relative;
   display: flex;
   background: var(--input-bg, rgba(0, 0, 0, 0.35));
-  border-radius: 14rpx;
-  padding: 4rpx;
-  border: 1rpx solid var(--glass-border, rgba(255, 255, 255, 0.08));
+  border-radius: 9999rpx;
+  padding: 5rpx;
+  border: 1.5rpx solid var(--glass-border, rgba(255, 255, 255, 0.12));
+  overflow: hidden;
+}
+
+.seg-lens {
+  position: absolute;
+  top: 5rpx;
+  left: 5rpx;
+  width: calc(50% - 5rpx);
+  height: calc(100% - 10rpx);
+  border-radius: 9999rpx;
+  background: var(--lens-bg, linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 100%));
+  border: 1rpx solid var(--lens-border, rgba(255, 255, 255, 0.24));
+  box-shadow: var(--lens-shadow, 0 4rpx 14rpx rgba(0, 0, 0, 0.3));
+  transition: transform 0.34s cubic-bezier(0.32, 1.24, 0.42, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.seg-lens.is-right {
+  transform: translateX(100%);
 }
 
 .seg-item {
-  padding: 8rpx 24rpx;
+  position: relative;
+  z-index: 1;
+  width: 112rpx;
+  text-align: center;
+  padding: 10rpx 0;
   font-size: 22rpx;
-  color: var(--text-muted, #94a3b8);
-  border-radius: 10rpx;
-  transition: all 0.2s;
+  color: var(--text-muted, #9aa7bd);
+  border-radius: 9999rpx;
+  transition: color 0.2s ease;
 }
 
 .seg-item.active {
-  background: var(--chip-bg, rgba(255, 255, 255, 0.15));
   color: var(--text-main, #ffffff);
-  font-weight: 600;
+  font-weight: 650;
 }
 
 /* 预览卡片 */
@@ -244,7 +264,7 @@
   width: 100%;
   font-size: 32rpx;
   padding: 26rpx 0;
-  border-radius: 22rpx;
+  border-radius: 9999rpx;
 }
 
 /* ==========================================
@@ -304,8 +324,14 @@
 }
 
 .theme-light .segmented-control {
-  background: rgba(0, 0, 0, 0.05) !important;
-  border-color: rgba(203, 213, 225, 0.8) !important;
+  background: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.theme-light .seg-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.8) 100%) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 4rpx 14rpx rgba(15, 23, 42, 0.12), inset 0 2rpx 1rpx #ffffff !important;
 }
 
 .theme-light .seg-item {
@@ -313,9 +339,7 @@
 }
 
 .theme-light .seg-item.active {
-  background: #ffffff !important;
   color: #0f172a !important;
-  box-shadow: 0 2rpx 8rpx rgba(100, 116, 139, 0.16) !important;
 }
 
 .theme-light .preview-card {

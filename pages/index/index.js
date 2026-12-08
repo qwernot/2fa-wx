@@ -132,7 +132,7 @@ Page({
     }
   },
 
-  // 4. 动态计算所有账号的当前码、下周期码与剩余秒数
+  // 4. 动态计算所有账号的当前码、下周期码与剩余秒数（按周期缓存 HMAC 结果，避免每秒重复加密运算）
   refreshCalculatedCodes() {
     const { accounts, searchQuery } = this.data;
     if (!accounts || accounts.length === 0) {
@@ -142,46 +142,61 @@ Page({
       return;
     }
 
+    if (!this._totpCache) this._totpCache = Object.create(null);
+
     const now = Date.now();
+    const epoch = Math.floor(now / 1000);
     const query = (searchQuery || '').trim().toLowerCase();
 
     const calculated = accounts.map((acc, index) => {
       const period = parseInt(acc.period || 30, 10);
       const digits = parseInt(acc.digits || 6, 10);
       const secret = acc.secret || '';
+      const counter = Math.floor(epoch / period);
+      const cacheKey = `${secret}|${period}|${digits}|${counter}`;
 
-      let displayCode = '------';
-      let formattedCode = '--- ---';
-      let nextCode = '';
-      let formattedNextCode = '';
+      let cached = this._totpCache[cacheKey];
+      if (!cached) {
+        let displayCode = '------';
+        let formattedCode = '--- ---';
+        let nextCode = '';
+        let formattedNextCode = '';
 
-      try {
-        if (secret) {
-          const rawCode = totp.calculateTOTP(secret, { period, digits, timestamp: now });
-          displayCode = rawCode;
-          if (digits === 6) {
-            formattedCode = `${rawCode.slice(0, 3)} ${rawCode.slice(3)}`;
-          } else if (digits === 8) {
-            formattedCode = `${rawCode.slice(0, 4)} ${rawCode.slice(4)}`;
-          } else {
-            formattedCode = rawCode;
+        try {
+          if (secret) {
+            const rawCode = totp.calculateTOTP(secret, { period, digits, timestamp: now });
+            displayCode = rawCode;
+            if (digits === 6) {
+              formattedCode = `${rawCode.slice(0, 3)} ${rawCode.slice(3)}`;
+            } else if (digits === 8) {
+              formattedCode = `${rawCode.slice(0, 4)} ${rawCode.slice(4)}`;
+            } else {
+              formattedCode = rawCode;
+            }
+
+            const rawNext = totp.calculateTOTP(secret, { period, digits, timestamp: now + period * 1000 });
+            nextCode = rawNext;
+            if (digits === 6) {
+              formattedNextCode = `${rawNext.slice(0, 3)} ${rawNext.slice(3)}`;
+            } else if (digits === 8) {
+              formattedNextCode = `${rawNext.slice(0, 4)} ${rawNext.slice(4)}`;
+            } else {
+              formattedNextCode = rawNext;
+            }
           }
-
-          // 计算下一轮验证码预览
-          const rawNext = totp.calculateTOTP(secret, { period, digits, timestamp: now + period * 1000 });
-          nextCode = rawNext;
-          if (digits === 6) {
-            formattedNextCode = `${rawNext.slice(0, 3)} ${rawNext.slice(3)}`;
-          } else if (digits === 8) {
-            formattedNextCode = `${rawNext.slice(0, 4)} ${rawNext.slice(4)}`;
-          } else {
-            formattedNextCode = rawNext;
-          }
+        } catch (err) {
+          console.warn('TOTP calc error for account:', acc.name, err);
+          displayCode = 'ERROR';
+          formattedCode = '密钥错误';
         }
-      } catch (err) {
-        console.warn('TOTP calc error for account:', acc.name, err);
-        displayCode = 'ERROR';
-        formattedCode = '密钥错误';
+
+        // 控制缓存体积，防止长驻内存膨胀
+        const keys = Object.keys(this._totpCache);
+        if (keys.length > 200) {
+          this._totpCache = Object.create(null);
+        }
+        cached = { displayCode, formattedCode, nextCode, formattedNextCode };
+        this._totpCache[cacheKey] = cached;
       }
 
       const { remaining, percentage } = totp.getRemainingSeconds(period, now);
@@ -191,10 +206,10 @@ Page({
         ...acc,
         id: acc.id || `acc_${index}_${acc.name}`,
         initial,
-        displayCode,
-        formattedCode,
-        nextCode,
-        formattedNextCode,
+        displayCode: cached.displayCode,
+        formattedCode: cached.formattedCode,
+        nextCode: cached.nextCode,
+        formattedNextCode: cached.formattedNextCode,
         remaining,
         percentage: Math.max(0, Math.min(100, percentage))
       };

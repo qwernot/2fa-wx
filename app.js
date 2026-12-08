@@ -55,12 +55,17 @@ App({
     const isLight = theme === 'light';
     wx.setNavigationBarColor({
       frontColor: isLight ? '#000000' : '#ffffff',
-      backgroundColor: isLight ? '#f8fafc' : '#08090d',
+      backgroundColor: isLight ? '#eef2f8' : '#06080f',
       animation: { duration: 200, timingFunc: 'easeIn' }
     });
     if (wx.setBackgroundColor) {
       wx.setBackgroundColor({
-        backgroundColor: isLight ? '#f1f5f9' : '#08090d'
+        backgroundColor: isLight ? '#eef2f8' : '#06080f'
+      });
+    }
+    if (wx.setBackgroundTextStyle) {
+      wx.setBackgroundTextStyle({
+        textStyle: isLight ? 'dark' : 'light'
       });
     }
   },

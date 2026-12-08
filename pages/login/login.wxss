@@ -109,21 +109,25 @@
 .btn-wechat {
   width: 100% !important;
   margin: 0 !important;
-  height: 96rpx;
-  min-height: 96rpx;
-  line-height: 96rpx;
-  background: linear-gradient(135deg, #07c160 0%, #059669 100%);
+  height: 98rpx;
+  min-height: 98rpx;
+  line-height: 98rpx;
+  background: linear-gradient(155deg, rgba(16, 206, 108, 0.95) 0%, rgba(5, 150, 105, 0.95) 100%);
   color: #ffffff;
-  border-radius: 24rpx;
+  border-radius: 9999rpx;
   font-size: 30rpx;
   font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8rpx 28rpx rgba(7, 193, 96, 0.35);
-  border: 1rpx solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow:
+    0 12rpx 32rpx -4rpx rgba(7, 193, 96, 0.42),
+    inset 0 2rpx 1.5rpx rgba(255, 255, 255, 0.5),
+    inset 0 -3rpx 6rpx rgba(4, 108, 78, 0.28);
+  border: 1.5rpx solid rgba(255, 255, 255, 0.3) !important;
   box-sizing: border-box;
   padding: 0 32rpx;
+  transition: transform 0.22s cubic-bezier(0.32, 1.24, 0.42, 1), opacity 0.18s ease;
 }
 
 .btn-wechat-hover {
@@ -179,29 +183,51 @@
 }
 
 .auth-tabs {
+  position: relative;
   display: flex;
-  background: rgba(0, 0, 0, 0.4);
-  border-radius: 20rpx;
+  background: rgba(0, 0, 0, 0.34);
+  border-radius: 9999rpx;
   padding: 8rpx;
   margin-bottom: 36rpx;
-  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  border: 1.5rpx solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 2rpx 8rpx rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.auth-tabs-lens {
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  width: calc(50% - 8rpx);
+  height: calc(100% - 16rpx);
+  border-radius: 9999rpx;
+  background: var(--lens-bg, linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 100%));
+  border: 1rpx solid var(--lens-border, rgba(255, 255, 255, 0.26));
+  box-shadow: var(--lens-shadow, 0 6rpx 18rpx rgba(0, 0, 0, 0.36), inset 0 1.5rpx 1rpx rgba(255, 255, 255, 0.45));
+  transition: transform 0.38s cubic-bezier(0.32, 1.24, 0.42, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.auth-tabs-lens.is-right {
+  transform: translateX(100%);
 }
 
 .auth-tab {
+  position: relative;
+  z-index: 1;
   flex: 1;
   text-align: center;
   padding: 18rpx 0;
   font-size: 28rpx;
-  color: #94a3b8;
-  border-radius: 16rpx;
-  transition: all 0.25s ease;
+  color: #9aa7bd;
+  border-radius: 9999rpx;
+  transition: color 0.22s ease;
 }
 
 .auth-tab.active {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%);
   color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.25);
 }
 
 .auth-form .form-item {
@@ -232,8 +258,6 @@
   height: 96rpx;
   min-height: 96rpx;
   background: var(--input-bg, rgba(255, 255, 255, 0.05));
-  backdrop-filter: blur(24rpx);
-  -webkit-backdrop-filter: blur(24rpx);
   border: 1.5rpx solid var(--input-border, rgba(255, 255, 255, 0.12));
   border-radius: 20rpx;
   display: flex;
@@ -289,12 +313,17 @@
   font-size: 30rpx;
 }
 
+.input-placeholder {
+  color: var(--input-placeholder, #6c7a93);
+  font-size: 28rpx;
+}
+
 .auth-submit-btn {
   width: 100%;
   margin-top: 40rpx;
   font-size: 32rpx;
   padding: 26rpx 0;
-  border-radius: 22rpx;
+  border-radius: 9999rpx;
 }
 
 /* 主题模式设置 */
@@ -405,10 +434,17 @@
   color: #059669 !important;
 }
 
-/* 2. 登录前「登录云端 / 注册账号」切换框 */
+/* 2. 登录前「登录云端 / 注册账号」物理透镜切换框 */
 .theme-light .auth-tabs {
-  background: rgba(0, 0, 0, 0.05) !important;
-  border: 1rpx solid rgba(203, 213, 225, 0.8) !important;
+  background: rgba(15, 23, 42, 0.06) !important;
+  border: 1.5rpx solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: inset 0 2rpx 6rpx rgba(15, 23, 42, 0.06) !important;
+}
+
+.theme-light .auth-tabs-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.8) 100%) !important;
+  border: 1rpx solid #ffffff !important;
+  box-shadow: 0 6rpx 18rpx rgba(15, 23, 42, 0.12), inset 0 2rpx 1rpx #ffffff !important;
 }
 
 .theme-light .auth-tab {
@@ -416,9 +452,7 @@
 }
 
 .theme-light .auth-tab.active {
-  background: #ffffff !important;
   color: #0f172a !important;
-  box-shadow: 0 4rpx 14rpx rgba(100, 116, 139, 0.16) !important;
 }
 
 /* 3. 分割线与副文案 */

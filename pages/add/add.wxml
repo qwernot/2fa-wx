@@ -1,7 +1,8 @@
 <!-- Cosmo 2FA - 手动添加账号页面 (Apple Liquid Glass) -->
 <view class="container {{theme === 'light' ? 'theme-light' : ''}}">
-  <!-- 环境氛围光晕 -->
+  <!-- 环境氛围光晕与网格 -->
   <view class="ambient-bg">
+    <view class="glass-mesh-grid"></view>
     <view class="glow-orb-1"></view>
     <view class="glow-orb-2"></view>
   </view>
@@ -25,11 +26,13 @@
           </view>
         </view>
         <textarea 
-          class="textarea-input font-mono" 
+          class="textarea-input font-mono {{isFocusedSecret ? 'field-focused' : ''}}" 
           placeholder="例如: JBSWY3DPEHPK3PXP 或 otpauth://totp/..." 
           placeholder-class="input-placeholder"
           value="{{secretInput}}"
           bindinput="onSecretInput"
+          bindfocus="onFocusSecret"
+          bindblur="onBlurSecret"
           auto-height
           maxlength="500"
         />
@@ -39,11 +42,13 @@
       <view class="form-item">
         <text class="label">账号备注 / 邮箱</text>
         <input 
-          class="text-input" 
+          class="text-input {{isFocusedName ? 'field-focused' : ''}}" 
           placeholder="例如: darkver8@gmail.com" 
           placeholder-class="input-placeholder"
           value="{{name}}"
           bindinput="onNameInput"
+          bindfocus="onFocusName"
+          bindblur="onBlurName"
         />
       </view>
 
@@ -51,11 +56,13 @@
       <view class="form-item">
         <text class="label">服务机构 (Issuer)</text>
         <input 
-          class="text-input" 
+          class="text-input {{isFocusedIssuer ? 'field-focused' : ''}}" 
           placeholder="例如: GitHub / Google / AWS" 
           placeholder-class="input-placeholder"
           value="{{issuer}}"
           bindinput="onIssuerInput"
+          bindfocus="onFocusIssuer"
+          bindblur="onBlurIssuer"
         />
       </view>
 
@@ -69,6 +76,7 @@
         <view class="option-row">
           <text class="option-label">动态验证码位数</text>
           <view class="segmented-control">
+            <view class="seg-lens {{digits === 8 ? 'is-right' : ''}}"></view>
             <view class="seg-item {{digits === 6 ? 'active' : ''}}" bindtap="setDigits" data-val="6">6 位</view>
             <view class="seg-item {{digits === 8 ? 'active' : ''}}" bindtap="setDigits" data-val="8">8 位</view>
           </view>
@@ -77,6 +85,7 @@
         <view class="option-row">
           <text class="option-label">刷新间隔周期</text>
           <view class="segmented-control">
+            <view class="seg-lens {{period === 60 ? 'is-right' : ''}}"></view>
             <view class="seg-item {{period === 30 ? 'active' : ''}}" bindtap="setPeriod" data-val="30">30 秒</view>
             <view class="seg-item {{period === 60 ? 'active' : ''}}" bindtap="setPeriod" data-val="60">60 秒</view>
           </view>

@@ -17,6 +17,9 @@ Page({
     digits: 6,
     period: 30,
     showAdvanced: false,
+    isFocusedSecret: false,
+    isFocusedName: false,
+    isFocusedIssuer: false,
     previewCode: '',
     previewRemaining: 30,
     timerId: null
@@ -130,6 +133,13 @@ Page({
   onIssuerInput(e) {
     this.setData({ issuer: e.detail.value });
   },
+
+  onFocusSecret() { this.setData({ isFocusedSecret: true }); },
+  onBlurSecret() { this.setData({ isFocusedSecret: false }); },
+  onFocusName() { this.setData({ isFocusedName: true }); },
+  onBlurName() { this.setData({ isFocusedName: false }); },
+  onFocusIssuer() { this.setData({ isFocusedIssuer: true }); },
+  onBlurIssuer() { this.setData({ isFocusedIssuer: false }); },
 
   toggleAdvanced() {
     this.setData({ showAdvanced: !this.data.showAdvanced });
